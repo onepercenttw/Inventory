@@ -1,0 +1,85 @@
+@page
+@{
+    ViewData["Title"] = L["Distribution Dashboard"];
+}
+
+<div id="app" v-cloak>
+    <div class="form-card" id="formcard">
+        <div class="container-fluid pt-4 px-4">
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="bg-white rounded p-4 shadow-sm">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h4 class="mb-0 text-primary font-weight-bold">
+                                <i class="fas fa-layer-group me-2"></i> @L["Stock Distribution Overview"]
+                            </h4>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-primary active">
+                                    <i class="fas fa-th-list"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-primary">
+                                    <i class="fas fa-chart-pie"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Summary Cards -->
+                        <div class="row mb-4 g-3">
+                            <div class="col-sm-6 col-md-3">
+                                <div class="card border-0 bg-light">
+                                    <div class="card-body">
+                                        <div class="text-muted small text-uppercase">@L["Total Physical"]</div>
+                                        <div class="h3 mb-0 text-dark font-weight-bold">{{ totalPhysical }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <div class="card border-0 bg-light">
+                                    <div class="card-body">
+                                        <div class="text-muted small text-uppercase">@L["Total Reserved"]</div>
+                                        <div class="h3 mb-0 text-warning font-weight-bold">{{ totalReserved }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <div class="card border-0 bg-light">
+                                    <div class="card-body">
+                                        <div class="text-muted small text-uppercase">@L["Safety Buffer"]</div>
+                                        <div class="h3 mb-0 text-danger font-weight-bold">{{ totalSafety }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <div class="card border-0 bg-primary-subtle">
+                                    <div class="card-body">
+                                        <div class="text-muted small text-uppercase">@L["Net Available"]</div>
+                                        <div class="h3 mb-0 text-primary font-weight-bold">{{ totalAvailable }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Grid -->
+                        <div ref="mainGridRef"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/FrontEnd/Pages/Dashboards/DistributionDashboard.cshtml.js"></script>
+}
+
+<style>
+    .bg-primary-subtle {
+        background-color: #e7f1ff;
+    }
+    .font-weight-bold {
+        font-weight: 700 !important;
+    }
+    [v-cloak] {
+        display: none;
+    }
+</style>

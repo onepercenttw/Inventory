@@ -1,0 +1,30 @@
+# .NET
+bin/
+obj/
+[Ee]xternals/
+[Tt]est[Rr]esults/
+[Bb]uild/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+.vs/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+!.gitignore
+!.agent/
